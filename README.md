@@ -1,108 +1,99 @@
-# Lab 4: Secure Connect and Communication Platform
+Lab 4: Secure Connect and Communication Platform
 
-A secure backend API with authentication, protected notes, role-based access, real-time chat, and event-driven logging.
+Developed by: Dipanshu
 
-## Technology
+"Dipanshu - Secure Connect and Communication Platform" (images/dipanshu-readme.png)
 
-- Node.js and Express
-- MongoDB and Mongoose
-- bcrypt for password hashing
-- JSON Web Tokens (JWT) for authentication
-- Socket.IO for real-time chat
-- dotenv for environment variables
+A backend application built using Node.js, Express.js, MongoDB, JWT Authentication, and Socket.IO. This project demonstrates secure user authentication, protected notes management, access control, and real-time communication.
 
-## Features
+Technologies Used
 
-- User signup and login
-- Hashed passwords and JWT authentication
-- Protected routes and role-based access control
-- Private Notes CRUD: each user can access their own notes
-- Admin-only notes route
-- Authenticated real-time chat
-- EventEmitter logs for account, note, and chat events
+- Node.js
+- Express.js
+- MongoDB
+- JWT (JSON Web Token)
+- Socket.IO
+- Postman
+- Visual Studio Code
 
-## Setup
+1. Health Check
 
-Requirements: Node.js, npm, and MongoDB running locally.
+The Health Check API verifies whether the backend server is running properly.
 
-1. Install dependencies:
+Endpoint: "GET /api/health"
 
-   ```bash
-   npm install
-   ```
+The API returns a response confirming that the server is running.
 
-2. Create a `.env` file in the project root:
+2. Signup and Login
 
-   ```env
-   PORT=5001
-   MONGO_URI=mongodb://127.0.0.1:27017/secure_connect_db
-   JWT_SECRET=add_your_own_private_random_secret
-   JWT_EXPIRES_IN=86400
-   ```
+The application provides user registration and login functionality.
 
-3. Start the server:
+User Signup
 
-   ```bash
-   npm run dev
-   ```
+Endpoint: "POST /api/auth/signup"
 
-The API runs at `http://localhost:5001`.
+Users can register by providing their username, email, and password.
 
-## REST API
+User Login
 
-Auth endpoints do not need a token. Notes endpoints require `Authorization: Bearer <token>` unless marked otherwise.
+Endpoint: "POST /api/auth/login"
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/` | Check that the API is running |
-| POST | `/api/auth/signup` | Register a user |
-| POST | `/api/auth/login` | Log in and receive a JWT |
-| GET | `/api/notes` | List the signed-in user's notes |
-| POST | `/api/notes` | Create a note |
-| GET | `/api/notes/:id` | Get one of the signed-in user's notes |
-| PUT | `/api/notes/:id` | Update one of the signed-in user's notes |
-| PATCH | `/api/notes/:id` | Partially update a note |
-| DELETE | `/api/notes/:id` | Delete one of the signed-in user's notes |
-| GET | `/api/notes/admin/all` | Admin-only list of all notes |
+Registered users can log in using their credentials. On successful authentication, the API returns a JWT token.
 
-## Real-Time Chat
+3. Protected Notes API
 
-Connect with Socket.IO at `ws://localhost:5001` and send the JWT in the `Authorization` header as a Bearer token.
+The Protected Notes API allows authenticated users to manage their personal notes.
 
-Supported events:
+Operations:
 
-- `chat:join` — join a room such as `general`
-- `chat:message` — send a message with `room` and `content`
-- `chat:typing` — notify the room that a user is typing
-- `chat:connected` — server confirms the connection
-- `chat:user-joined` — server announces a room participant
-- `chat:message` — server broadcasts a message to the room
+- GET "/api/notes" – Retrieve notes.
+- POST "/api/notes" – Create a new note.
+- GET "/api/notes/:id" – Retrieve a specific note.
+- PUT "/api/notes/:id" – Update an existing note.
+- DELETE "/api/notes/:id" – Delete a note.
 
-## Event-Driven Logs
+Protected routes require a valid Bearer Token.
 
-The Node.js EventEmitter logs user registration, note creation/update/deletion, and chat messages in the server terminal. Passwords, note contents, and chat contents are not logged.
+4. Access Control
 
-## Postman Screenshots
+Access control ensures that only authorized users can access restricted resources.
 
-### Health check
-![Health check](screenshots/health-check.png)
+The application demonstrates:
 
-### Signup and login
-![Signup](screenshots/signup.png)
-![Login](screenshots/login.png)
+- JWT-based authentication.
+- Token validation.
+- Protected API routes.
+- Unauthorized access handling.
+- Role-based access restrictions where configured.
 
-### Protected Notes API
-![Notes list](screenshots/notes-list.png)
-![Create note](screenshots/create-note.png)
-![Get note](screenshots/get-note.png)
-![Update note](screenshots/update-note.png)
-![Delete note](screenshots/delete-note.png)
+5. Socket.IO and EventEmitter
 
-### Access control
-![Protected route without token](screenshots/protected-no-token.png)
-![Regular user blocked from admin route](screenshots/rbac-forbidden.png)
+Socket.IO demonstrates real-time communication between connected clients and the server.
 
-### Socket.IO and EventEmitter
-![Socket.IO connected](screenshots/socket-connected.png)
-![Chat message](screenshots/chat-message.png)
-![EventEmitter log](screenshots/event-emitter-log.png)
+The implementation covers:
+
+- Establishing a WebSocket connection.
+- Handling connection and disconnection events.
+- Sending and receiving messages.
+- Listening for custom events.
+- Event-driven communication using EventEmitter.
+
+6. API Testing
+
+The API endpoints and responses were tested using Postman.
+
+Testing includes:
+
+- Server health check.
+- User registration and login.
+- Authentication token generation.
+- Protected notes operations.
+- Unauthorized access handling.
+- Socket.IO communication.
+
+Conclusion
+
+This project demonstrates practical backend development concepts, including REST APIs, authentication, authorization, database operations, access control, and real-time communication.
+
+Project Developer: Dipanshu
+<img width="1094" height="1438" alt="WhatsApp Image 2026-11-27 at 9 42 09 PM" src="https://github.com/user-attachments/assets/82de9b08-ea1a-4935-9cb4-b5632fb9de83" />
